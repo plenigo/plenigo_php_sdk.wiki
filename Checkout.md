@@ -50,12 +50,25 @@ For a more secure way to communicate with the server you can generate a cross-si
 You can use the \plenigo\services\TokenService::createCsrfToken() method to generate a token.
 
     // creating a Plenigo-managed product
-    $product = new \plenigo\models\ProductBase('item-123');
+    $product = new \plenigo\models\ProductBase('PLENIGO_ITEM_ID');
     // generating a random CSRF Token
     $csrfToken = TokenService::createCsrfToken();
 
     //creating and configuring the snippet builder
     $builder = new CheckoutSnippetBuilder($product);
     $snippet = $builder->build(array('csrfToken'=>$csrfToken));
+    //now we can use this snippet in a link or button
+    echo '<a href="#" onclick="'.$snippet.'return false;">Buy this Product</a>';
+
+## Checkout combined with OAuth2
+    // creating a Plenigo-managed product
+    $product = new \plenigo\models\ProductBase('PLENIGO_ITEM_ID');
+    // generating a random CSRF Token
+    $csrfToken = TokenService::createCsrfToken();
+
+    //creating and configuring the snippet builder
+    $builder = new CheckoutSnippetBuilder($product);
+    // Adding an OAuth2 redirect url
+    $snippet = $builder->build(array('csrfToken'=>$csrfToken, 'oauth2RedirectUrl'=>'http://example.com'));
     //now we can use this snippet in a link or button
     echo '<a href="#" onclick="'.$snippet.'return false;">Buy this Product</a>';
