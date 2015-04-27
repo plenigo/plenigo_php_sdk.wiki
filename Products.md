@@ -19,6 +19,39 @@ This will return false too if the cookie has expired.
 This will return true always if the Paywall isn't enabled, see below. 
 ***
 
+## Obtain a list of boiught products and subscriptions
+If you wish to show a listing of bought products (limited to your company's products and subscriptions) to the user or you want to cache the products into your system this method will come handy.
+
+The user, company and secret data will be obtained from the current logged in user, and the configured Plenigo SDK
+
+You can use the \plenigo\services\UserService::getProductsBought() method for this purpose.
+
+    $listUserBought = \plenigo\services\UserService::getProductsBought();
+
+This returns an associative array with two main sub-arrays, "singleProducts" and "subscriptions":
+array (
+'singleProducts' => array (
+  0 => array(
+     'productId' => 'xxxx',
+     'title' => 'prod title',
+     'buyDate' => 'YYYY-MM-DD HH:mm:ss +0100',
+  ),
+),
+'subscriptions' => array (
+  0 => array(
+     'productId' => 'yyyyyy',
+     'title' => 'Subscription title',
+     'buyDate' => 'YYYY-MM-DD HH:mm:ss +0100',
+     'endDate' => 'YYYY-MM-DD HH:mm:ss +0100',
+  ),
+),
+)
+
+***
+If the user is not found or there is a proble with the user id,  the result will be an empty array.
+The error codes include 400 (if company/secret has a problem) and 401 (if paramteres are incorrect).
+***
+
 ## Is the Paywall enabled
 
 This method allows to check if the entire paywall has been disabled from the Plenigo Administration Page. It allows to Quickly bring down all payments for a given Company and is useful for testing and development purposes.
