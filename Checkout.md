@@ -50,7 +50,7 @@ If the product correspond to the subscription renewal, there is a flag in the **
     // creating a Plenigo-managed product
     $product = new \plenigo\models\ProductBase('item-123');
     // setting the subscription renewal flag
-    **$product->setSubscriptionRenewal(true);**
+    $product->setSubscriptionRenewal(true);
     
     // creating the checkout snippet for this product
     $checkout = new \plenigo\builders\CheckoutSnippetBuilder($product);
