@@ -29,6 +29,8 @@ You can use the \plenigo\services\UserService::getProductsBought() method for th
     $listUserBought = \plenigo\services\UserService::getProductsBought();
 
 This returns an associative array with two main sub-arrays, "singleProducts" and "subscriptions":
+
+
 `array (`
 `'singleProducts' => array (`
   `0 => array(`
