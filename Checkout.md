@@ -43,6 +43,21 @@ For these products, you have to specify more information such as tax, descriptio
 
 Both of these examples will create a snippet that can be used in a javascript event(such as onclick) and it will start the checkout flow when used in a webpage (html, jsp, gsp, etc) that has the plenigo Javascript SDK included as a script and initialized correctly.
 
+### Subscription renewal
+
+If the product correspond to the subscription renewal, there is a flag in the **Product** object. This way you can create a subscription renewal button in your site easily setting this flag:
+
+    // creating a Plenigo-managed product
+    $product = new \plenigo\models\ProductBase('item-123');
+    // setting the subscription renewal flag
+    **$product->setSubscriptionRenewal(true);**
+    
+    // creating the checkout snippet for this product
+    $checkout = new \plenigo\builders\CheckoutSnippetBuilder($product);
+    $plenigoCheckoutCode = $checkout->build();
+    // now we can use this snippet in a link or button
+    echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Renew your subscription</a>';
+
 ## Using CSRF Token
 
 For a more secure way to communicate with the server you can generate a cross-site request forgery token so that when the user is redirected to the page, you can ensure that the redirect comes from the website you requested it to, below there are examples of how to generate the snippet.
