@@ -8,10 +8,13 @@ This is the simplest way to login, below there are examples of how to generate t
 
 You can use the \plenigo\builders\LoginSnippetBuilder class to build the snippet.
 
-```java
-LoginSnippetBuilder snippetBuilder = new  com.plenigo.sdk.builders.LoginSnippetBuilder();
-String snippet = snippetBuilder.build(); //This will generate the login snippet of the following format: plenigo.login();
-```
+    $builder = new \plenigo\builders\LoginSnippetBuilder();
+    //This will generate the login snippet of the following format:
+    //plenigo.login();
+    $snippet = $builder->build();
+
+    // now we can use this snippet in a link or button
+    echo '<a href="#" onclick="'.$snippet.'return false;">Login to buy</a>';
 
 This will create a snippet that can be used in a javascript event(such as onclick) and it will start the login flow when used in a webpage (html, jsp, gsp, php, etc) that has the plenigo Javascript SDK included as a script and initialized correctly.
 
@@ -23,32 +26,35 @@ Whenever you want to access user information, you can use this way of login, the
 
 Below there are examples of how to generate this snippet.
 
-In order to create the snippet you must fill a com.plenigo.sdk.models.LoginConfig object with the following information:
+In order to create the snippet you must fill a \plenigo\models\LoginConfig object with the following information.
 
 | parameter 	| description |
 | ------------- | ----------- |
 redUri 	        | The URI where the user is going to be redirected to when the login flow is over, this url must be registered in plenigo before using it |
-dataAccessScope | The data access scope permission that you need from the user, the com.plenigo.sdk.models.DataAccessScope enum contains all the available values |
+dataAccessScope |	The data access scope permission that you need from the user, the \plenigo\models\AccessScope enum contains all the available values |
 
-```java
-   String redirectUrl = "https://example.com/given_path";
-LoginConfig LoginConfig = new LoginConfig(redirectUrl, DataAccessScope.PROFILE);
-LoginSnippetBuilder snippetBuilder = new  com.plenigo.sdk.builders.LoginSnippetBuilder(LoginConfig);
-String snippet = snippetBuilder.build(); //This will generate the login snippet of the following format: plenigo.login('VAL','VAL','VAL');
-```
+    $redirectUrl = "https://example.com/given_path";
+    $config = new \plenigo\models\LoginConfig($redirectUrl,\plenigo\models\AccessScope::PROFILE);
+    $builder = new  \plenigo\builders\LoginSnippetBuilder($config);
+    $snippet = $builder->build();
+
+    // now we can use this snippet in a link or button
+    echo '<a href="#" onclick="'.$snippet.'return false;">Login to plenigo</a>';
+
 #### Using CSRF Token
 
 For a more secure way to communicate with the server you can generate a cross-site request forgery token so that when the user is redirected to the page, you can ensure that the redirect comes from the website you requested it to, below there are examples of how to generate the snippet.
 
-You can use the com.plenigo.sdk.services.TokenService class to generate a token:
+You can use the \plenigo\services\TokenService class to generate a token.
 
-```java
-String redirectUrl = "https://example.com/given_path";
-LoginConfig LoginConfig = new LoginConfig(redirectUrl, DataAccessScope.PROFILE);
-LoginSnippetBuilder snippetBuilder = new  com.plenigo.sdk.builders.LoginSnippetBuilder(LoginConfig);
-String csrfToken = TokenService.createCsrfToken();
-String snippet = snippetBuilder.withCSRFToken(csrfToken).build(); //The generated login snippet format: plenigo.login('VAL','VAL','VAL');
-```
+    $code = "CODE_RECEIVED_FROM_THE_REDIRECTION";
+    //generating a random CSRF Token
+    $csrfToken = TokenService::createCsrfToken();
+
+    //this url must be registered in plenigo
+    $redirectUrl = "https://example.com/given_path";
+    //Now we pass the generated CSRF Token as third parameter
+    $data = TokenService::getAccessToken($code,$redirectUrl,$csrfToken);
 
 Both of these examples will create a snippet that can be used in a javascript event(such as onclick) and it will start the login flow when used in a webpage (html, jsp, gsp, etc) that has the plenigo Javascript SDK included as a script and initialized correctly.
 
@@ -70,16 +76,13 @@ If you did not create a CSRF Token with the login snippet, you will not get a st
 
 With this you can get an access token which can be used to access information within the scope that you specified in the previous step, below there are examples of how to do this.
 
-You must call the com.plenigo.sdk.services.TokenService.getAccessToken method, all you have to provide is the code you got when the user was redirected and provide the redirect url that you specified when the user was going to login, all this will be provided inside the com.plenigo.sdk.models.AccessTokenRequest object:
+You must call the \plenigo\services\TokenService.getAccessToken method, all you have to provide is the code you got when the user was redirected and provide the redirect url that you specified when the user was going to login.
 
-```java
-//this url must be registered in plenigo
-String code = "CODE_RECEIVED_FROM_THE_REDIRECTION";
-String redirectUrl = "https://example.com/given_path";
-AccessTokenRequest request = new AccessTokenRequest(code, redirectUrl);
-//TokenData contains both the refresh and access token, so you can use it
-TokenData data = TokenService.getAccessToken(request);
-```
+    $code = "CODE_RECEIVED_FROM_THE_REDIRECTION";
+    //this url must be registered in plenigo
+    $redirectUrl = "https://example.com/given_path";
+    //TokenData contains both the refresh and access token, so you can use it
+    $data = TokenService::getAccessToken($code,$redirectUrl);
 
 The TokenData object contains the following fields:
 
@@ -93,11 +96,11 @@ The TokenData object contains the following fields:
 
 With this information you can access user data, a simple example of getting the user data is below.
 
-You can retrieve user data using the com.plenigo.sdk.models.UserService#getUserData method
+You can retrieve user data using the \plenigo\services\UserService::getUserData() method.
 
+    //.....from the last PHP example
+    $data = TokenService::getAccessToken($code,$redirectUrl);
 
-```java
-TokenData data = null;
-//obtain the TokenData object with the tokenService or get it from the session if you have already done that
-UserData userData = UserService.getUserData(data.getAccessToken());
-```
+    //obtain the TokenData object with the tokenService or get it from the
+    //session if you have already done that
+    $userData = UserService::getUserData($data->getAccessToken());
