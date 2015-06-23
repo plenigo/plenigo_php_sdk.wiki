@@ -58,6 +58,19 @@ If the product correspond to the subscription renewal, there is a flag in the **
     // now we can use this snippet in a link or button
     echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Renew your subscription</a>';
 
+### Failed Payments
+
+If you want to create a button/link to the "Failed Payments" listing for the customer you can do it by creating a special product object like this:
+
+    // creating special product object for "Failed Payments"
+    $product = \plenigo\models\ProductBase::buildFailedPaymentProduct();
+    
+    // creating the checkout snippet
+    $checkout = new \plenigo\builders\CheckoutSnippetBuilder($product);
+    $plenigoCheckoutCode = $checkout->build();
+    // now we can use this snippet in a link or button
+    echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Renew your subscription</a>';
+
 ## Using CSRF Token
 
 For a more secure way to communicate with the server you can generate a cross-site request forgery token so that when the user is redirected to the page, you can ensure that the redirect comes from the website you requested it to, below there are examples of how to generate the snippet.
