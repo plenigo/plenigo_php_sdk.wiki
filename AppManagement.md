@@ -58,7 +58,7 @@ In order to do this, you can use the com.plenigo.sdk.services.AppManagement#getC
 
 ```php
 //This method will return a list of customer application access information
-$appTokenData = AppManagementService::getCustomerApps("customerId");
+$appsData = AppManagementService::getCustomerApps("customerId");
 ```
 
 ## Remove an application id for a customer(only companies can do this)
