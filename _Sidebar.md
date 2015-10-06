@@ -4,5 +4,6 @@
 4.  [Login](https://github.com/plenigo/plenigo_php_sdk/wiki/Login)
 5.  [Products](https://github.com/plenigo/plenigo_php_sdk/wiki/Products)
 6.  [Third Party Applications](https://github.com/plenigo/plenigo_php_sdk/wiki/AppManagement)
-7.  [Error Handling](https://github.com/plenigo/plenigo_php_sdk/wiki/Error-Handling)
-8.  [Use Cases](https://github.com/plenigo/plenigo_php_sdk/wiki/Use-Cases)
+7.  [Customer Mobile Secret](https://github.com/plenigo/plenigo_php_sdk/wiki/Customer-Mobile-Secret)
+8.  [Error Handling](https://github.com/plenigo/plenigo_php_sdk/wiki/Error-Handling)
+9.  [Use Cases](https://github.com/plenigo/plenigo_php_sdk/wiki/Use-Cases)
