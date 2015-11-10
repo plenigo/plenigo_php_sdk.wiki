@@ -14,3 +14,14 @@ PlenigoManager::configure("<YOUR_SECRET_ID>", "<YOUR_COMPANY_ID>",false);
 $customerId = UserManagementService::registerUser("customer@email.com","en");
 //3. $customerId will contain the customer identifier
 ```
+
+## Changing customer's email address
+
+One of the most common needs is to be able to change a customer's email address mistaken from a typo or not longer valid. Don't wory we got your back:
+
+```php
+//1. Configure the Plenigo Manager as ususal
+//2. Get the customer id
+$success = UserManagementService::changeEmail($customerId,"customer@another-email.com");
+//3. $success == true if the change was successful, false otherwise
+```
