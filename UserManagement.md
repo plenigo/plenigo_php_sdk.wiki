@@ -47,3 +47,18 @@ $plenigoCheckoutCode = $checkout->build(array(),$loginToken);
 // now we can use this snippet in a link or button
 echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Specially offer for you!</a>';
 ```
+
+## Has my customer bought this?
+
+Good for product listings. To check is a customer has bought a product follow these steps:
+
+```php
+//1. Configure the Plenigo Manager as ususal
+//2. Get the customer id
+//3. Get the product id
+
+$hasBeenPaid = UserService::hasUserBought($productId, $customerId);
+// $hasBeenPaid will be TRUE if the product has been bought by the customer, FALSE otherwise
+```
+
+> NOTE: Make sure you disable error showing and handle exceptions accordingly to detect all problems and react gracefully.
