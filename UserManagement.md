@@ -25,3 +25,25 @@ One of the most common needs is to be able to change a customer's email address 
 $success = UserManagementService::changeEmail($customerId,"customer@another-email.com");
 //3. $success == true if the change was successful, false otherwise
 ```
+
+## Obtaining a login token
+
+If you want to create a "virtual session" impersonating as one of your customers. This allow to execute many SDK functions as one of your customer being able to see his/her products bought and other customer information.
+
+```php
+//1. Configure the Plenigo Manager as ususal
+//2. Get the customer id
+$loginToken = UserManagementService::createLoginToken($customerId);
+//3. $loginToken will contain the token that can be used to generate a buy button
+
+
+// Create product ID
+$product = new \plenigo\models\ProductBase('item-123');
+
+// creating the checkout snippet for this product
+$checkout = new \plenigo\builders\CheckoutSnippetBuilder($product);
+// No settings but loginToken provided
+$plenigoCheckoutCode = $checkout->build(array(),$loginToken);
+// now we can use this snippet in a link or button
+echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Specially offer for you!</a>';
+```
