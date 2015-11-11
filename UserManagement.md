@@ -48,6 +48,8 @@ $plenigoCheckoutCode = $checkout->build(array(),$loginToken);
 echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Specially offer for you!</a>';
 ```
 
+To use this snippet on your site you have to include the [plenigo JavaScript SDK](https://developer.plenigo.com/sdks/javascript/server).
+
 ## Has my customer bought this?
 
 Good for product listings. To check is a customer has bought a product follow these steps:
