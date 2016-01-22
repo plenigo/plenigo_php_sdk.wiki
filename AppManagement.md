@@ -6,8 +6,8 @@ As a company, if you want to register a third party so that they can query produ
 There are a couple of steps that you have to do in order to do this:
 
 1. Configure an application id
-1. Request an access token
-1. Request a customer application access
+2. Request an access token
+3. Request a customer application access
 
 ###1. Configure an application id
 
