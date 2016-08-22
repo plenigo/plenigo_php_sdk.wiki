@@ -27,13 +27,10 @@ In order to use the class `PlenigoSnippetBuilder` you will have to include it in
 
 Before instantiate it we should include and instantiate a configuration object to provide to the builder's constructor method:
 
-`use plenigo\models\SnippetConfig;
+`use plenigo\models\SnippetConfig;`
+`(...)`
+`$config = new SnippetConfig($elementId, $snippetId, $redirectUrl); //optional also a fourth patameter $loginToken, see below`
 
-(...)
-
-$config = new SnippetConfig($elementId, $snippetId, $redirectUrl); //optional also a fourth patameter $loginToken, see below
-
-`
 #### Parameter list
 
 | **Parameter** | **Required** | **Value type** | **Description**                                                                                                                                                                              |
@@ -46,43 +43,37 @@ $config = new SnippetConfig($elementId, $snippetId, $redirectUrl); //optional al
 
 The builder object now get to be instantiated and upon a call to the `build()` method, it will return a string that should be placed in the output of the page. For example:
 
-`
-<?php
-$elementId = "plenigoPersonalProfile";
-$snippetId = SnippetType::PERSONAL_DATA;
-$redirectUrl = "https://www.mysite.com/login";
+`<?php`
+`$elementId = "plenigoPersonalProfile";`
+`$snippetId = SnippetType::PERSONAL_DATA;`
+`$redirectUrl = "https://www.mysite.com/login";`
+`// creating the config`
+`$config = new SnippetConfig($elementId, $snippetId, $redirectUrl);`
+`// now the builder`
+`$builder = new PlenigoSnippetBuilder($config);`
+`$snippetScript = $builder->build();`
+`?>`
+`<div id="plenigoPersonalProfile"></div>`
+`(...)`
+`<?php echo $snippetScript; ?>`
+`(...)`
 
-$config = new SnippetConfig($elementId, $snippetId, $redirectUrl);
-
-$builder = new PlenigoSnippetBuilder($config);
-$snippetScript = $builder->build();
-
-?>
-<div id="plenigoPersonalProfile"></div>
-(...)
-<?php echo $snippetScript; ?>
-
-(...)
-`
 This is good practice for initialization reasons, like deferred initialization of scripts, jQuery, etc.
 
 Also as stated before, you can simply avoid the elementId value so the builder will build it for you. For example:
 
-`
-<?php
-$elementId = null;
-$snippetId = SnippetType::PERSONAL_DATA;
-$redirectUrl = "https://www.mysite.com/login";
-
-$config = new SnippetConfig($elementId, $snippetId, $redirectUrl);
-
-$builder = new PlenigoSnippetBuilder($config);
-$snippetScript = $builder->build();
-
-?>
-(...)
-<?php echo $snippetScript; ?>
-(...)
-`
+`<?php`
+`$elementId = null;`
+`$snippetId = SnippetType::PERSONAL_DATA;`
+`$redirectUrl = "https://www.mysite.com/login";`
+`// creating the config`
+`$config = new SnippetConfig($elementId, $snippetId, $redirectUrl);`
+`// now the builder`
+`$builder = new PlenigoSnippetBuilder($config);`
+`$snippetScript = $builder->build();`
+`?>`
+`(...)`
+`<?php echo $snippetScript; ?>`
+`(...)`
 
 ANd that is all for showing up the plenigo snippets on your site. Be creative and test different combinations. You can instantiate as many builders as you want. The sky is the limit
