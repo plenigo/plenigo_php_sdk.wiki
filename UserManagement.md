@@ -10,8 +10,8 @@ In irder to register a new user an thus receive his/her customer id you need to 
 //1. Configure the Plenigo Manager as ususal (secret, companyID, testMode)
 PlenigoManager::configure("<YOUR_SECRET_ID>", "<YOUR_COMPANY_ID>",false);
 //2. Register the new user/customer
-//   email and optional language
-$customerId = UserManagementService::registerUser("customer@email.com","en");
+//   email, [optional] language, [optional] external user id, [optional] first name, [optional] last name
+$customerId = UserManagementService::registerUser("customer@email.com", "en", 5556454, "John", "Doe");
 //3. $customerId will contain the customer identifier
 ```
 
