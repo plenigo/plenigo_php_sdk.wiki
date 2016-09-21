@@ -125,7 +125,8 @@ $settings = array();
 
 //creating and configuring the snippet builder
 $builder = new CheckoutSnippetBuilder($product);
-// Creating checkout code with no (NULL) login token and with (TRUE) showing of the registration screen first
+// Creating checkout code with no (NULL) login token and with 
+// (TRUE) showing of the registration screen first
 $snippet = $builder->build($settings, null, TRUE);
 //now we can use this snippet in a link or button
 echo '<a href="#" onclick="'.$snippet.'return false;">Buy this Product</a>';
