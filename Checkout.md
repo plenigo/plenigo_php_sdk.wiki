@@ -110,5 +110,6 @@ $builder = new CheckoutSnippetBuilder($product);
 // Adding an OAuth2 redirect url
 $snippet = $builder->build(array('csrfToken'=>$csrfToken, 'oauth2RedirectUrl'=>'http://example.com'));
 //now we can use this snippet in a link or button
+
+echo '<a href="#" onclick="'.$snippet.'return false;">Buy this Product</a>';
 ```
-    echo '<a href="#" onclick="'.$snippet.'return false;">Buy this Product</a>';
