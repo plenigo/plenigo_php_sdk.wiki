@@ -17,31 +17,33 @@ If the product is managed by the plenigo and was configured in the plenigo websi
 By using the \plenigo\builders\CheckoutSnippetBuilder class, you can create snippets easily by filling out the \plenigo\models\ProductBase class with the required information.
 
 ```php
-    // creating a Plenigo-managed product
-    $product = new \plenigo\models\ProductBase('item-123');
+// creating a Plenigo-managed product
+$product = new \plenigo\models\ProductBase('item-123');
 
-    // creating the checkout snippet for this product
-    $checkout = new \plenigo\builders\CheckoutSnippetBuilder($product);
-    $plenigoCheckoutCode = $checkout->build();
-    // now we can use this snippet in a link or button
-    echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Buy this Product</a>';
+// creating the checkout snippet for this product
+$checkout = new \plenigo\builders\CheckoutSnippetBuilder($product);
+$plenigoCheckoutCode = $checkout->build();
+// now we can use this snippet in a link or button
+echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Buy this Product</a>';
 ```
 
 ### Other Products
 
 For these products, you have to specify more information such as tax, description, currency, etc. Below there are examples.
 
-    //creating the product ($productId, $productTitle, $price, $currency)
-    $product = new \plenigo\models\ProductBase('item-123', 'the best product',15.00,'USD');
+```php
+//creating the product ($productId, $productTitle, $price, $currency)
+$product = new \plenigo\models\ProductBase('item-123', 'the best product',15.00,'USD');
 
-    //the custom product can then be configured
-    //Type of the product that defines the taxes
-    $product->setType(ProductBase::TYPE_EBOOK);
-    //creating the checkout snippet for this product
-    $checkout = new \plenigo\builders\CheckoutSnippetBuilder($product);
-    $plenigoCheckoutCode = $checkout->build();
-    //now we can use this snippet in a link or button
-    echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Buy this Product</a>';
+//the custom product can then be configured
+//Type of the product that defines the taxes
+$product->setType(ProductBase::TYPE_EBOOK);
+//creating the checkout snippet for this product
+$checkout = new \plenigo\builders\CheckoutSnippetBuilder($product);
+$plenigoCheckoutCode = $checkout->build();
+//now we can use this snippet in a link or button
+echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Buy this Product</a>';
+```
 
 Both of these examples will create a snippet that can be used in a javascript event(such as onclick) and it will start the checkout flow when used in a webpage (html, jsp, gsp, etc) that has the plenigo Javascript SDK included as a script and initialized correctly.
 
@@ -49,29 +51,33 @@ Both of these examples will create a snippet that can be used in a javascript ev
 
 If the product correspond to the subscription renewal, there is a flag in the **Product** object. This way you can create a subscription renewal button in your site easily setting this flag:
 
-    // creating a Plenigo-managed product
-    $product = new \plenigo\models\ProductBase('item-123');
-    // setting the subscription renewal flag
-    $product->setSubscriptionRenewal(true);
+```php
+// creating a Plenigo-managed product
+$product = new \plenigo\models\ProductBase('item-123');
+// setting the subscription renewal flag
+$product->setSubscriptionRenewal(true);
     
-    // creating the checkout snippet for this product
-    $checkout = new \plenigo\builders\CheckoutSnippetBuilder($product);
-    $plenigoCheckoutCode = $checkout->build();
-    // now we can use this snippet in a link or button
-    echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Renew your subscription</a>';
+// creating the checkout snippet for this product
+$checkout = new \plenigo\builders\CheckoutSnippetBuilder($product);
+$plenigoCheckoutCode = $checkout->build();
+// now we can use this snippet in a link or button
+echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Renew your subscription</a>';
+```
 
 ### Failed Payments
 
 If you want to create a button/link to the "Failed Payments" listing for the customer you can do it by creating a special product object like this:
 
-    // creating special product object for "Failed Payments"
-    $product = \plenigo\models\ProductBase::buildFailedPaymentProduct();
+```php
+// creating special product object for "Failed Payments"
+$product = \plenigo\models\ProductBase::buildFailedPaymentProduct();
     
-    // creating the checkout snippet
-    $checkout = new \plenigo\builders\CheckoutSnippetBuilder($product);
-    $plenigoCheckoutCode = $checkout->build();
-    // now we can use this snippet in a link or button
-    echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Renew your subscription</a>';
+// creating the checkout snippet
+$checkout = new \plenigo\builders\CheckoutSnippetBuilder($product);
+$plenigoCheckoutCode = $checkout->build();
+// now we can use this snippet in a link or button
+echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Renew your subscription</a>';
+```
 
 ## Using CSRF Token
 
@@ -79,26 +85,30 @@ For a more secure way to communicate with the server you can generate a cross-si
 
 You can use the \plenigo\services\TokenService::createCsrfToken() method to generate a token.
 
-    // creating a Plenigo-managed product
-    $product = new \plenigo\models\ProductBase('PLENIGO_ITEM_ID');
-    // generating a random CSRF Token
-    $csrfToken = TokenService::createCsrfToken();
+```php
+// creating a Plenigo-managed product
+$product = new \plenigo\models\ProductBase('PLENIGO_ITEM_ID');
+// generating a random CSRF Token
+$csrfToken = TokenService::createCsrfToken();
 
-    //creating and configuring the snippet builder
-    $builder = new CheckoutSnippetBuilder($product);
-    $snippet = $builder->build(array('csrfToken'=>$csrfToken));
-    //now we can use this snippet in a link or button
-    echo '<a href="#" onclick="'.$snippet.'return false;">Buy this Product</a>';
+//creating and configuring the snippet builder
+$builder = new CheckoutSnippetBuilder($product);
+$snippet = $builder->build(array('csrfToken'=>$csrfToken));
+//now we can use this snippet in a link or button
+echo '<a href="#" onclick="'.$snippet.'return false;">Buy this Product</a>';
+```
 
 ## Checkout combined with OAuth2
-    // creating a Plenigo-managed product
-    $product = new \plenigo\models\ProductBase('PLENIGO_ITEM_ID');
-    // generating a random CSRF Token
-    $csrfToken = TokenService::createCsrfToken();
+```php
+// creating a Plenigo-managed product
+$product = new \plenigo\models\ProductBase('PLENIGO_ITEM_ID');
+// generating a random CSRF Token
+$csrfToken = TokenService::createCsrfToken();
 
-    //creating and configuring the snippet builder
-    $builder = new CheckoutSnippetBuilder($product);
-    // Adding an OAuth2 redirect url
-    $snippet = $builder->build(array('csrfToken'=>$csrfToken, 'oauth2RedirectUrl'=>'http://example.com'));
-    //now we can use this snippet in a link or button
+//creating and configuring the snippet builder
+$builder = new CheckoutSnippetBuilder($product);
+// Adding an OAuth2 redirect url
+$snippet = $builder->build(array('csrfToken'=>$csrfToken, 'oauth2RedirectUrl'=>'http://example.com'));
+//now we can use this snippet in a link or button
+```
     echo '<a href="#" onclick="'.$snippet.'return false;">Buy this Product</a>';
