@@ -16,6 +16,7 @@ If the product is managed by the plenigo and was configured in the plenigo websi
 
 By using the \plenigo\builders\CheckoutSnippetBuilder class, you can create snippets easily by filling out the \plenigo\models\ProductBase class with the required information.
 
+```php
     // creating a Plenigo-managed product
     $product = new \plenigo\models\ProductBase('item-123');
 
@@ -24,6 +25,7 @@ By using the \plenigo\builders\CheckoutSnippetBuilder class, you can create snip
     $plenigoCheckoutCode = $checkout->build();
     // now we can use this snippet in a link or button
     echo '<a href="#" onclick="'.$plenigoCheckoutCode.'return false;">Buy this Product</a>';
+```
 
 ### Other Products
 
