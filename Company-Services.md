@@ -31,7 +31,27 @@ Both parameters are optional with default values, but setting these parameters i
 
 **NOTE:** The method will not fail for page and size values that are out of range, instead, the values are going to be clamped to the limits established above.
 
+### Get users by user ids
 
+Sometimes you have a specific set of users you want to get information from. This method allows you to provide a comma-separated list of user IDs and it will return the matching list if any of them were found.
+
+The `CompanyService::getUserByIds()` method receives a single parameter
+
+| name        | description                                                                        |
+| ----------- | ---------------------------------------------------------------------------------- |
+| $userIds    | A string containing a comma-separated list of Customer IDs to get information from |
+
+```php
+    $ids = "XXXC9XXVZX6J, QTYYW6EBDXXV, XXXVBX3SN2EI, RRZ1XX3WRPV5"; // Out special Customers
+
+    try {
+         $userList = CompanyService::getUserList($ids);
+    } catch (PlenigoException e) {
+        // Error Handling here
+    }
+```
+
+**NOTE:** These Customer Ids can be obtained by logging in to our company dashboard, and searching by several filters.
 
 ### Handling the result
 
