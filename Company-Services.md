@@ -117,7 +117,7 @@ The `CompanyService::getOrders()` method receives five parameters
 
 ### Handling the result
 
-The result of above methods will be a composition (`CompanyUserList` or `FailedPaymentList`) object that also has paging information. The actual element array returned by the `getElements()` methods are `CompanyUser` or `FailedPayment` objects.
+The result of above methods will be a composition (`CompanyUserList`, `FailedPaymentList` or `OrderList`) object that also has paging information. The actual element array returned by the `getElements()` methods are `CompanyUser`, `FailedPayment` or `Order` objects.
 
 ```php
     $userListPage = CompanyService::getUserList($pageNumber, $pageSize); // from the sample avobe
