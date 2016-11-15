@@ -68,9 +68,9 @@ The `CompanyService::getFailedPayments()` method receives five parameters
 | $size       | Is the size of the page (default 10). It has to be a number between 10 and 100 |
 
 
-**NOTE:** $start and $end dates must be in the past and can not be more than 6 months apart.
+**NOTE:** `$start` and `$end` dates must be in the past and can not be more than 6 months apart.
 
-$page and $size parameters are optional with default values, but setting these parameters is strongly recommended. In order to get page 2 and the rest, just maintain the same page size and the the value of `$page` to a zero-based page number (ie: `1` for page 2, etc.).
+`$page` and `$size` parameters are optional with default values, but setting these parameters is strongly recommended. In order to get page 2 and the rest, just maintain the same page size and the the value of `$page` to a zero-based page number (ie: `1` for page 2, etc.).
 
 ```php
     $pageNumber = 0; // First page
@@ -84,6 +84,36 @@ $page and $size parameters are optional with default values, but setting these p
 ```
 
 **NOTE:** The method will not fail for page and size values that are out of range, instead, the values are going to be clamped to the limits established above.
+
+
+### Get a paginated list of orders
+
+The `CompanyService::getOrders()` method receives five parameters
+
+| name        | description                                                                    |
+| ----------- | ------------------------------------------------------------------------------ |
+| $start      | A String representation of the start date of the interval (Format: YYYY-MM-DD) |
+| $end        | A String representation of the end date of the interval (Format: YYYY-MM-DD)   |
+| $testMode   | TRUE is only test mode orders should be retrieved, FALSE otherwise             |
+| $page       | Is a zero-based number of page to be returned (default: 0)                     |
+| $size       | Is the size of the page (default 10). It has to be a number between 10 and 100 |
+
+
+`$page` and `$size` parameters are optional with default values, but setting these parameters is strongly recommended. In order to get page 2 and the rest, just maintain the same page size and the the value of `$page` to a zero-based page number (ie: `1` for page 2, etc.).
+
+```php
+    $pageNumber = 0; // First page
+    $pageSize = 30;  // 30 results per page
+
+    try {
+         $userList = CompanyService::getOrders('2016-01-01','2016-04-01',FALSE,$pageNumber, $pageSize);
+    } catch (PlenigoException e) {
+        // Error Handling here
+    }
+```
+
+**NOTE:** The method will not fail for page and size values that are out of range, instead, the values are going to be clamped to the limits established above.
+
 
 ### Handling the result
 
