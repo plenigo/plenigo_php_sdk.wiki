@@ -51,9 +51,26 @@ echo '<a href="#" onclick="' . $plenigoCheckoutCode . 'return false;">Specially 
 
 To use these snippet on your site you have to include the [plenigo JavaScript SDK](https://developer.plenigo.com/sdks/javascript/server).
 
+## Giving a Customer more access ids
+
+With this functionality the company can provide several access ids to a given customer. This is useful if the company has internal systems for billing, CRM, customer engagement, etc. With this data entered, you can use any of these Ids to check for access to products below.
+
+```php
+//1. Configure the Plenigo Manager as ususal
+//2. Get the customer id
+
+$isExternal = false; // False=Plenigo Customer ID / True=External customer ID
+$customerIds = array('<MY_SAP_CUSTID', '<MY_CRM_CUSTID', '<MY_BILLING_CUSTID', '<MY_ECOMMERCE_CUSTID'); // one up to four access id
+
+// (surround this code with a try/catch block to handle errors)
+UserManagementService::importCustomerAccess($customerId, $isExternal, $customerIds);
+
+// At this point if no Exceptions were thrown, then the customer access has been imported
+```
+
 ## Has my customer bought this?
 
-Good for product listings. To check is a customer has bought a product follow these steps:
+Good for product listings. To check if a customer has bought a product follow these steps:
 
 ```php
 //1. Configure the Plenigo Manager as ususal
