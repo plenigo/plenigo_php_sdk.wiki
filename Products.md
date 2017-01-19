@@ -98,9 +98,9 @@ In order to get product information you need the product ID, you can get it in t
 
 To get the information related to this product you can use the \plenigo\services\ProductService::getProductData method, which requires the product id and returns a \plenigo\models\ProductData object.
 
-   $productId = "QFURxFv0098893021041";
-   $productData = ProductService::getProductData(productId);
-   //do something with the product data object
+    $productId = "QFURxFv0098893021041";
+    $productData = ProductService::getProductData(productId);
+    //do something with the product data object
 
 ## Get product list
 
