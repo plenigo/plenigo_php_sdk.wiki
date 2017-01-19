@@ -33,7 +33,7 @@ $productId can be an array of several IDs, then the method will indicate that ac
 
 This returns an array with the following information:
 
-    //print_r($accessInformation) should look like this
+    print_r($accessInformation) // should look like this
     //Array (
     //    [accessGranted] => true
     //    [userProducts] => Array (
@@ -72,9 +72,9 @@ This returns an associative array with two main sub-arrays, "singleProducts" and
           'title' => 'Subscription title',
           'buyDate' => 'YYYY-MM-DD HH:mm:ss +0100',
           'endDate' => 'YYYY-MM-DD HH:mm:ss +0100',
-       ),
-     ),
-   )
+        ),
+      ),
+    )
 
 ***
 This method will respond to the testMode configuration of the SDK
@@ -108,7 +108,7 @@ In order to list all products for a company, you can call the product listing se
 
 To get the information of the products you can use the \plenigo\services\ProductService::getProductList method, which requires the page size and optional last id and returns an associative array as shown below.
 
-    //print_r($productList) should look like this
+    print_r($productList) // should look like this
     //Array (
     //    [totalElements] => 1
     //    [size] => 10
@@ -129,7 +129,7 @@ In order to list all products with detailed product information for a company, y
 
 To get the information of the products you can use the \plenigo\services\ProductService::getProductListWithDetails method, which requires the page size and the page number and returns an associative array as shown below.
 
-    //print_r($productList) should look like this
+    print_r($productList) // should look like this
     //Array (
     //    [totalElements] => 1
     //    [size] => 10
@@ -152,9 +152,9 @@ In order to list all categories for a company, you can call the category listing
 To get the information of the categories you can use the \plenigo\services\ProductService::getCategoryList method, which requires the page size and page number and returns an associative array as shown below.
 
     //range from 10...100
-    //$pageSize = 10;// No last ID means to query the first page
-    //$catList = ProductService::getCategoryList($pageSize);
-    //print_r($catList) should look like this
+    $pageSize = 10;// No last ID means to query the first page
+    $catList = ProductService::getCategoryList($pageSize);
+    print_r($catList) // should look like this
     //Array (
     //    [totalElements] => 1
     //    [size] => 10
