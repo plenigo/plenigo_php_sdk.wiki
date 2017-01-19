@@ -58,23 +58,23 @@ You can use the \plenigo\services\UserService::getProductsBought() method for th
 
 This returns an associative array with two main sub-arrays, "singleProducts" and "subscriptions":
 
-  array (
-    singleProducts' => array (
-      0 => array(
-        'productId' => 'xxxx',
-        'title' => 'prod title',
-        'buyDate' => 'YYYY-MM-DD HH:mm:ss +0100',
+    array (
+      singleProducts' => array (
+        0 => array(
+          'productId' => 'xxxx',
+          'title' => 'prod title',
+          'buyDate' => 'YYYY-MM-DD HH:mm:ss +0100',
+        ),
       ),
-    ),
-    subscriptions => array (
-     0 => array(
-       'productId' => 'yyyyyy',
-       'title' => 'Subscription title',
-       'buyDate' => 'YYYY-MM-DD HH:mm:ss +0100',
-       'endDate' => 'YYYY-MM-DD HH:mm:ss +0100',
+      subscriptions => array (
+        0 => array(
+          'productId' => 'yyyyyy',
+          'title' => 'Subscription title',
+          'buyDate' => 'YYYY-MM-DD HH:mm:ss +0100',
+          'endDate' => 'YYYY-MM-DD HH:mm:ss +0100',
+       ),
      ),
-   ),
- )
+   )
 
 ***
 This method will respond to the testMode configuration of the SDK
