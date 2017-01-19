@@ -2,7 +2,7 @@
 
 To query if an user has bought a product, you must be logged in with plenigo, once you have done this you will have a cookie that contains encrypted data of the user, once you have this
 
-The only thing you have to do is pass the product id and the cookie header (for Java only) to a service method, examples are provided below.
+The only thing you have to do is pass the product id to a service method, examples are provided below.
 
 You can use the \plenigo\services\UserService::hasUserBought method for this purpose.
 
@@ -18,6 +18,34 @@ This returns a boolean that will tell you if the user did buy the product(true) 
 This will return false too if the cookie has expired.
 This will return true always if the Paywall isn't enabled, see below. 
 ***
+
+## Check if an user has bought a product and get back product information
+
+If you want to detect if a user has bought a product and get detailed information about the product bought you can check it with the method below
+
+You can use the \plenigo\services\UserService::hasBoughtProductWithProducts method for this purpose.
+
+    $accessInformation = \plenigo\services\UserService::hasBoughtProductWithProducts($productId);
+
+***
+$productId can be an array of several IDs, then the method will indicate that access is granted if ANY of the provided products has been bought 
+***
+
+This returns an array with the following information:
+
+    //print_r($accessInformation) should look like this
+    //Array (
+    //    [accessGranted] => true
+    //    [userProducts] => Array (
+    //        [0] => Array (
+    //            [productId] => "QFURxFv0098893021041"
+    //            [lifeTimeEnd] => "124123412432131"
+    //        )
+    //    )
+    //)
+
+The userProducts array contains all products that the user owns and that were in the list of product ids passed to the \plenigo\services\UserService::hasBoughtProductWithProducts method.
+
 
 ## Obtain a list of bought products and subscriptions
 If you wish to show a listing of bought products (limited to your company's products and subscriptions) to the user or you want to cache the products into your system this method will come handy.
