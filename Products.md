@@ -77,9 +77,31 @@ To get the information related to this product you can use the \plenigo\services
 
 ## Get product list
 
-In order to list all products for a company, you can call the product listing service. It will return a paginated list of products (id, name, description) and allows to query the page you request by using the size parameter and the last ID of the previous record set (optional).
+In order to list all products for a company, you can call the product listing service. It will return a paginated list of products (id, name, description) and allows to query the page you request by using the size parameter.
 
 To get the information of the products you can use the \plenigo\services\ProductService::getProductList method, which requires the page size and optional last id and returns an associative array as shown below.
+
+    //print_r($productList) should look like this
+    //Array (
+    //    [totalElements] => 1
+    //    [size] => 10
+    //    [elements] => Array (
+    //        [0] => Array (
+    //            [productId] => "QFURxFv0098893021041"
+    //            [title] => "Shoes for people"
+    //            [description] => "This product allows you to acquire shoes for people..."
+    //            [categoryId] => "categoryId"
+    //            [images] => Array()
+    //            ... additional parameters of the product
+    //        )
+    //    )
+    //)
+
+## Get product detail list
+
+In order to list all products with detailed product information for a company, you can call the product detail listing service. It will return a paginated list of products (id, name, description) and allows to query the page you request by using the size parameter and the last ID of the previous record set (optional).
+
+To get the information of the products you can use the \plenigo\services\ProductService::getProductList method, which requires the page size and the page number and returns an associative array as shown below.
 
     //print_r($productList) should look like this
     //Array (
@@ -91,15 +113,17 @@ To get the information of the products you can use the \plenigo\services\Product
     //            [productId] => "QFURxFv0098893021041"
     //            [title] => "Shoes for people"
     //            [description] => "This product allows you to acquire shoes for people..."
+    //            [categoryId] => "categoryId"
+    //            [images] => Array()
     //        )
     //    )
     //)
 
 ## Get category list
 
-In order to list all categories for a company, you can call the category listing service. It will return a paginated list of categories (categorytId, name) and allows to query the page you request by using the size parameter and the last ID of the previous record set (optional).
+In order to list all categories for a company, you can call the category listing service. It will return a paginated list of categories (categorytId, name) and allows to query the page you request by using the size parameter.
 
-To get the information of the categories you can use the \plenigo\services\ProductService::getCategoryList method, which requires the page size and optional last id and returns an associative array as shown below.
+To get the information of the categories you can use the \plenigo\services\ProductService::getCategoryList method, which requires the page size and page number and returns an associative array as shown below.
 
     //range from 10...100
     //$pageSize = 10;// No last ID means to query the first page
