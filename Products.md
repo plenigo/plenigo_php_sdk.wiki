@@ -106,7 +106,6 @@ To get the information of the products you can use the \plenigo\services\Product
     //Array (
     //    [totalElements] => 1
     //    [size] => 10
-    //    [lastId] => "QFURxFv0098893021041"
     //    [elements] => Array (
     //        [0] => Array (
     //            [productId] => "QFURxFv0098893021041"
