@@ -140,7 +140,7 @@ To get the information of the products you can use the \plenigo\services\Product
     //            [description] => "This product allows you to acquire shoes for people..."
     //            [categoryId] => "categoryId"
     //            [images] => Array()
-    //            ... additional parameters of the product
+    //            ... additional attributes of the product
     //        )
     //    )
     //)
