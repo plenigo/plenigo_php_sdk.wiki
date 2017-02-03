@@ -7,6 +7,12 @@ Vouchers are numbered and limited in nature (up to 10 thousand per channel) but 
 ### Campaigns
 
 Campaigns are a set of channels with an amount of vouchers generated for each channel. Campaigns contain a **name** and a **date range** when that campaign will be active. After the expiration date or before the start date, the vouchers will not be able to be redeemed.
+Some examples:
+
+* "YouTube Channel push campaign"
+* "New product campaign"
+* "New advertising push"
+* "New branding acquisition"
 
 ### Channels
 
@@ -15,7 +21,7 @@ Some examples:
 
 * "Facebook Group"
 * "Newsletter giveaway"
-* "Mobile user acquisition"
+* "Mobile users"
 * "People at the mall in downtown New Jersey"
 
 You get the point...
@@ -28,37 +34,28 @@ You can create a campaign programmatically by calling the ```VoucherService::gen
 
 | **Parameter** | **Required** | **Value type** | **Description**                                                                                                                                                                              |
 |---------------|--------------|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| $name     | optional     | string         | The name you wish to give this campaign. Campaigns can have several channels (user acquisition funnels) |
-| $startDate     | optional     | string         | The start date of the campaign in the following format: YYYY-MM-DD. |
-| $expirationDate     | optional     | string         | The expiration date of the campaign in the following format: YYYY-MM-DD. |
-| $name     | optional     | string         | The name you wish to give this campaign. Campaigns can have several channels (user acquisition funnels) |
-| $name     | optional     | string         | The name you wish to give this campaign. Campaigns can have several channels (user acquisition funnels) |
-| $name     | optional     | string         | The name you wish to give this campaign. Campaigns can have several channels (user acquisition funnels) |
-| $name     | optional     | string         | The name you wish to give this campaign. Campaigns can have several channels (user acquisition funnels) |
-| $name     | optional     | string         | The name you wish to give this campaign. Campaigns can have several channels (user acquisition funnels) |
-
- 
-string
-$startDate
-(optional) The start date in the following format: YYYY-MM-DD.
- 
-string
-$expirationDate
-(optional) The expiration date in the following format: YYYY-MM-DD.
- 
-string
-$type
-(default: 'SINGLE') the voucher type, it can be SINGLE or MULTI
- 
-int
-$amount
-(default: 1, max: 10000) The amount of vouchers, will always be 1 for SINGLE voucher types.
- 
-array
-$channels
-(optional) Array of channels (string[])
+| $name     | no     | string         | The name you wish to give this campaign. Campaigns can have several channels (user acquisition funnels) |
+| $productId     | yes     | string         | (default: 1, max: 10000) The amount of vouchers to generate for each channel, will always be 1 for SINGLE voucher types. |
+| $startDate     | no     | string         | The start date of the campaign in the following format: YYYY-MM-DD. |
+| $expirationDate     | no     | string         | The expiration date of the campaign in the following format: YYYY-MM-DD. |
+| $type     | optional     | string         |(default: 'SINGLE') the voucher type, it can be 'SINGLE' or 'MULTI' |
+| $amount     | optional     | string         | (default: 1, max: 10000) The amount of vouchers to generate for each channel, will always be 1 for SINGLE voucher types. |
+| $channels     | optional     | array(string)         | Array of channel names (string[]) |
 
 ```php
+$name = "New e-book release campaign"; // The name of the campaign
+$prodId = "my_product_id"; // You (free) product id
+$funnels = array(
+  "YouTube channel users",
+  "Facebook lurkers",
+  "Newsletter readers"
+); // Channel names
+$amount = 100; // vouchers per channel
+$result = VoucherService::generateCampaign($name, $prodId, '2001-01-01', '2090-12-31', "MULTI", 100, $funnels);
 
+// $result of type \plenigo\models\CampaignResponse
+$channels = $result->getChannelVouchers();
+$channelYT = $channels[0]; // "Youtube channel users" object of type \plenigo\models\ChannelVouchers
+$ytVouchers = $channelYT->getIds(); // array of strings with 100 voucher ids
 
 ```
