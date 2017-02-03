@@ -20,4 +20,8 @@ You get the point...
 
 A voucher can be used to put a "tag" on a free product purchase. Also, if you only provide the purchase though Voucher Redemption, it means that when the voucher Ids are redeemed, then there is no more purchases left for the product.
 
-You can create a campaign programmatically by calling the ´´´php VoucherService::generateCampaign()´´´ method
+You can create a campaign programmatically by calling the ```php VoucherService::generateCampaign()``` method
+
+| **Parameter** | **Required** | **Value type** | **Description**                                                                                                                                                                              |
+|---------------|--------------|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| $elementId     | optional     | string         | The id of the HTML element the snippet should be rendered into. If null is given, the build string will contain an HTML DIV element to render the snippet.                                   |
