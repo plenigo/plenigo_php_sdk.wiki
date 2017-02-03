@@ -32,8 +32,8 @@ A voucher can be used to put a "tag" on a free product purchase. Also, if you on
 
 You can create a campaign programmatically by calling the ```VoucherService::generateCampaign()``` method with these parameters:
 
-| **Parameter** | **Required** | **Value type** | **Description**                                                                                                                                                                              |
-|---------------|--------------|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Parameter** | **Required** | **Value type** | **Description** |
+|---------------|--------------|----------------|-----------------|
 | $name     | no     | string         | The name you wish to give this campaign. Campaigns can have several channels (user acquisition funnels) |
 | $productId     | yes     | string         | (default: 1, max: 10000) The amount of vouchers to generate for each channel, will always be 1 for SINGLE voucher types. |
 | $startDate     | no     | string         | The start date of the campaign in the following format: YYYY-MM-DD. |
@@ -57,5 +57,50 @@ $result = VoucherService::generateCampaign($name, $prodId, '2001-01-01', '2090-1
 $channels = $result->getChannelVouchers();
 $channelYT = $channels[0]; // "Youtube channel users" object of type \plenigo\models\ChannelVouchers
 $ytVouchers = $channelYT->getIds(); // array of strings with 100 voucher ids
+
+```
+
+### Redeeming a voucher
+
+Once you got the voucher code you can redeem it using the ```CheckoutService::redeemVoucher()``` with these parameters:
+
+| **Parameter** | **Required** | **Value type** | **Description** |
+|---------------|--------------|----------------|-----------------|
+| $voucherCode     | yes     | string         | The voucher code you got when creating the campaign |
+| $customerId     | yes     | string         | The customer id you can get from the ```UserService::getCustomerInfo()``` method. |
+| $externalUserid     | no     | boolean         | TRUE to specify you are using [[external user management|UserManagement]] |
+
+> IMPORTANT: as with all the methods in the SDK, errors are handled as Exceptions. This method will return TRUE if the purchase was successful
+
+```php
+$customerId = "my_customer_id"; // You can obtain it from the currently logged in user or external customer management
+$result = CheckoutService::redeemVoucher($ytVouchers[0], $customerId, false);
+
+if($result){
+  // Profit!
+}
+
+```
+
+### 'Buying' a free product
+
+Similarly if you want to allow the purchase of the free product previously assigned to a campaign, you can do so by using the ```CheckoutService::buyFreeProduct()``` with these parameters:
+
+| **Parameter** | **Required** | **Value type** | **Description** |
+|---------------|--------------|----------------|-----------------|
+| $productId     | yes     | string         | The product id of a free product |
+| $customerId     | yes     | string         | The customer id you can get from the ```UserService::getCustomerInfo()``` method. |
+| $externalUserid     | no     | boolean         | TRUE to specify you are using [[external user management|UserManagement]] |
+
+> IMPORTANT: as with all the methods in the SDK, errors are handled as Exceptions. This method will return TRUE if the purchase was successful
+
+```php
+$prodId = "my_product_id"; // Your free product ID
+$customerId = "my_customer_id"; // You can obtain it from the currently logged in user or external customer management
+$result = CheckoutService::buyFreeProduct($prodId, $customerId, false);
+
+if($result){
+  // Profit!
+}
 
 ```
