@@ -8,6 +8,6 @@
 8.  [Customer Administration](https://github.com/plenigo/plenigo_php_sdk/wiki/UserManagement)
 9.  [Web page snippets](https://github.com/plenigo/plenigo_php_sdk/wiki/Web-page-snippets)
 10.  [Customer Mobile Secret](https://github.com/plenigo/plenigo_php_sdk/wiki/Customer-Mobile-Secret)
-11.  [Company (user/order) Information](https://github.com/plenigo/plenigo_php_sdk/wiki/Company-Services)
+11.  [Company (user/order/subscription) Information](https://github.com/plenigo/plenigo_php_sdk/wiki/Company-Services)
 12.  [Error Handling](https://github.com/plenigo/plenigo_php_sdk/wiki/Error-Handling)
 13.  [Use Cases](https://github.com/plenigo/plenigo_php_sdk/wiki/Use-Cases)
