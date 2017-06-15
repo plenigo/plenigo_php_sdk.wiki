@@ -1,3 +1,5 @@
+> Please keep in mind that you need to include the plenigo JavaScript-SDK in every HTML page you would like to use plenigo functionality. The necessary information can be found in the [JavaScript documentation](https://developer.plenigo.com/sdks/javascript/server)
+
 In order to configure the SDK, you must do the following:
 You must require and call \plenigo\PlenigoManager::configure() method.
 
