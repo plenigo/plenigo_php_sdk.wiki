@@ -2,6 +2,7 @@ It is possible to use your own registration and login process and only login use
 
 ### Register an external user
 To register an external user into the plenigo system you have to use the method \plenigo\services\UserManagementService::registerUser. This methods returns you the user id of the external user in the plenigo system. This user id will only be used for internal references. The user will only see the id you passed as external user id parameter.
+
 If you try to register a user twice you will get the user id returned that was created during the first registration process.
 
 ```PHP
