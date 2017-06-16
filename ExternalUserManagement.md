@@ -54,11 +54,7 @@ To indicate a successful login to the plenigo system you need to create a so cal
 */
 \plenigo\services\UserManagementService::createLoginToken($customerId)
 ```
-
-
-## Obtaining a login token
-
-If you want to create a "virtual session" impersonating as one of your customers. Or maybe you want to auto-login a user whenever he/she logs int to your site. This allow to execute many SDK functions as one of your customer being able to see his/her products bought and other customer information.
+Example for using the login token in combination with the checkout.
 
 ```php
 //1. Configure the Plenigo Manager as usual
@@ -81,7 +77,7 @@ echo '<a href="#" onclick="' . $plenigoCheckoutCode . 'return false;">Specially 
 
 To use these snippet on your site you have to include the [plenigo JavaScript SDK](https://developer.plenigo.com/sdks/javascript/server).
 
-## Giving a Customer more access ids
+### Giving a Customer more access ids
 
 With this functionality the company can provide several access ids to a given customer. This is useful if the company has internal systems for billing, CRM, customer engagement, etc. With this data entered, you can use any of these Ids to check for access to products below.
 
@@ -98,7 +94,7 @@ UserManagementService::importCustomerAccess($customerId, $isExternal, $customerI
 // At this point if no Exceptions were thrown, then the customer access has been imported
 ```
 
-## Has my customer bought this?
+### Has my customer bought this?
 
 Good for product listings. To check if a customer has bought a product follow these steps:
 
